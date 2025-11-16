@@ -1,140 +1,280 @@
-import React, { useState, useEffect } from 'react';
-import { Calendar, UserCheck, Briefcase, Plus, Save } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清潔姐姐簽到表格</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-export default function CleaningCheckinForm() {
-  const [checkinData, setCheckinData] = useState([]);
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #e0f2fe 0%, #f3e8ff 50%, #fce7f3 100%);
+            padding: 40px 20px;
+        }
 
-  useEffect(() => {
-    if (checkinData.length === 0) {
-      const initialRows = Array(4).fill(null).map(() => ({
-        date: '',
-        cleanerSignature: '',
-        employerSignature: ''
-      }));
-      setCheckinData(initialRows);
-    }
-  }, []);
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-  const addNewRow = () => {
-    setCheckinData([...checkinData, {
-      date: '',
-      cleanerSignature: '',
-      employerSignature: ''
-    }]);
-  };
+        .header {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
 
-  const updateData = (index, field, value) => {
-    const newData = [...checkinData];
-    newData[index][field] = value;
-    setCheckinData(newData);
-  };
+        .header-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
 
-  const saveData = () => {
-    alert('✓ 數據已成功保存！');
-  };
+        .header-icon {
+            font-size: 40px;
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-12 px-4">
-      <div className="max-w-5xl mx-auto">
-        {/* Header */}
-        <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
-          <div className="flex items-center justify-center gap-3 mb-2">
-            <UserCheck className="w-10 h-10 text-purple-600" />
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-              清潔姐姐簽到表格
-            </h1>
-          </div>
-          <p className="text-center text-gray-600 mt-2">Cleaning Staff Check-in Form</p>
+        h1 {
+            font-size: 36px;
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-top: 10px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            color: white;
+        }
+
+        th {
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        th i {
+            margin-right: 8px;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e5e7eb;
+            transition: background-color 0.3s;
+        }
+
+        tbody tr:hover {
+            background-color: #f3e8ff;
+        }
+
+        td {
+            padding: 15px 20px;
+        }
+
+        input[type="date"],
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input[type="date"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #9333ea;
+            box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.1);
+        }
+
+        input::placeholder {
+            color: #9ca3af;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #9333ea, #ec4899);
+            color: white;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            th, td {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            button {
+                padding: 12px 24px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-title">
+                <i class="fas fa-user-check header-icon"></i>
+                <h1>清潔姐姐簽到表格</h1>
+            </div>
+            <p class="subtitle">Cleaning Staff Check-in Form</p>
         </div>
 
-        {/* Table Container */}
-        <div className="bg-white rounded-2xl shadow-xl overflow-hidden mb-8">
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead>
-                <tr className="bg-gradient-to-r from-purple-600 to-pink-600 text-white">
-                  <th className="p-4 text-left font-semibold">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-5 h-5" />
-                      <span>日期</span>
-                    </div>
-                  </th>
-                  <th className="p-4 text-left font-semibold">
-                    <div className="flex items-center gap-2">
-                      <UserCheck className="w-5 h-5" />
-                      <span>清潔姐姐簽名</span>
-                    </div>
-                  </th>
-                  <th className="p-4 text-left font-semibold">
-                    <div className="flex items-center gap-2">
-                      <Briefcase className="w-5 h-5" />
-                      <span>僱主簽名</span>
-                    </div>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {checkinData.map((row, index) => (
-                  <tr 
-                    key={index} 
-                    className="border-b border-gray-200 hover:bg-purple-50 transition-colors"
-                  >
-                    <td className="p-4">
-                      <input
-                        type="date"
-                        value={row.date}
-                        onChange={(e) => updateData(index, 'date', e.target.value)}
-                        className="w-full p-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-                      />
-                    </td>
-                    <td className="p-4">
-                      <input
-                        type="text"
-                        value={row.cleanerSignature}
-                        onChange={(e) => updateData(index, 'cleanerSignature', e.target.value)}
-                        className="w-full p-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-                        placeholder="輸入簽名..."
-                      />
-                    </td>
-                    <td className="p-4">
-                      <input
-                        type="text"
-                        value={row.employerSignature}
-                        onChange={(e) => updateData(index, 'employerSignature', e.target.value)}
-                        className="w-full p-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
-                        placeholder="輸入簽名..."
-                      />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
+        <!-- Table -->
+        <div class="table-container">
+            <table id="checkinTable">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-calendar-alt"></i>日期</th>
+                        <th><i class="fas fa-user-check"></i>清潔姐姐簽名</th>
+                        <th><i class="fas fa-briefcase"></i>僱主簽名</th>
+                    </tr>
+                </thead>
+                <tbody id="checkinTableBody"></tbody>
             </table>
-          </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap gap-4 justify-center">
-          <button
-            onClick={addNewRow}
-            className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-semibold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
-          >
-            <Plus className="w-5 h-5" />
-            新增簽到行
-          </button>
-          <button
-            onClick={saveData}
-            className="flex items-center gap-2 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-4 px-8 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
-          >
-            <Save className="w-5 h-5" />
-            保存數據
-          </button>
+        <!-- Buttons -->
+        <div class="button-container">
+            <button class="add-btn" onclick="addNewRow()">
+                <i class="fas fa-plus"></i>
+                新增簽到行
+            </button>
+            <button class="save-btn" onclick="saveData()">
+                <i class="fas fa-save"></i>
+                保存數據
+            </button>
         </div>
 
-        {/* Footer Info */}
-        <div className="mt-8 text-center text-gray-500 text-sm">
-          <p>💡 提示：填寫完畢後記得點擊「保存數據」按鈕</p>
+        <!-- Footer -->
+        <div class="footer">
+            <p>💡 提示：填寫完畢後記得點擊「保存數據」按鈕</p>
         </div>
-      </div>
     </div>
-  );
-}
+
+    <script>
+        let checkinData = [];
+
+        function loadData() {
+            const savedData = localStorage.getItem('checkinData');
+            if (savedData) {
+                checkinData = JSON.parse(savedData);
+                renderTable();
+            }
+        }
+
+        function saveData() {
+            localStorage.setItem('checkinData', JSON.stringify(checkinData));
+            alert('✓ 數據已成功保存！');
+        }
+
+        function renderTable() {
+            const tableBody = document.getElementById('checkinTableBody');
+            tableBody.innerHTML = '';
+            checkinData.forEach((row, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><input type="date" value="${row.date}" onchange="updateData(${index}, 'date', this.value)"></td>
+                    <td><input type="text" value="${row.cleanerSignature}" onchange="updateData(${index}, 'cleanerSignature', this.value)" placeholder="輸入簽名..."></td>
+                    <td><input type="text" value="${row.employerSignature}" onchange="updateData(${index}, 'employerSignature', this.value)" placeholder="輸入簽名..."></td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        function addNewRow() {
+            checkinData.push({ date: '', cleanerSignature: '', employerSignature: '' });
+            renderTable();
+        }
+
+        function updateData(index, field, value) {
+            checkinData[index][field] = value;
+        }
+
+        // Initialize
+        loadData();
+        if (checkinData.length === 0) {
+            for (let i = 0; i < 4; i++) {
+                addNewRow();
+            }
+        }
+    </script>
+</body>
+</html>
